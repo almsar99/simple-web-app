@@ -11,49 +11,91 @@
 
 <body>
 
-<header class="bg-dark text-white p-4">
-    <div class="container">
-        <h1>Simple Web App</h1>
-    </div>
+<header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="/">
+                Simple Web App
+            </a>
+
+            <div class="d-flex gap-2">
+
+                <a class="btn btn-outline-light" href="/">
+                    Контакты
+                </a>
+
+                <a class="btn btn-outline-light" href="/about">
+                    О нас
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
 </header>
 
 <main class="container mt-5">
 
-    <div class="row">
+    <div class="row g-4">
 
         <div class="col-md-6">
 
-            <h2 class="mb-4">Контакты</h2>
+            <div class="card shadow p-4">
 
-            <form method="POST">
+                <h2 class="mb-4">Контакты</h2>
 
-                <div class="mb-3">
-                    <input type="text"
-                           class="form-control"
-                           name="name"
-                           placeholder="Ваше имя">
-                </div>
+                <form method="POST">
 
-                <div class="mb-3">
-                    <input type="email"
-                           class="form-control"
-                           name="email"
-                           placeholder="Ваш email">
-                </div>
+                    <div class="mb-3">
+                        <input type="text"
+                               class="form-control"
+                               name="name"
+                               placeholder="Ваше имя">
+                    </div>
 
-                <div class="mb-3">
-                    <textarea class="form-control"
-                              name="message"
-                              rows="5"
-                              placeholder="Сообщение"></textarea>
-                </div>
+                    <div class="mb-3">
+                        <input type="email"
+                               class="form-control"
+                               name="email"
+                               placeholder="Ваш email">
+                    </div>
 
-                <button type="submit"
-                        class="btn btn-primary">
-                    Отправить
-                </button>
+                    <div class="mb-3">
+                        <textarea class="form-control"
+                                  name="message"
+                                  rows="5"
+                                  placeholder="Сообщение"></textarea>
+                    </div>
 
-            </form>
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Отправить
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow p-4">
+
+                <h4 class="mb-3">Наши контакты</h4>
+
+                <p>Email: info@test.ru</p>
+
+                <p>Телефон: +7 999 123-45-67</p>
+
+                <p>Адрес: Москва</p>
+
+            </div>
 
         </div>
 
@@ -62,9 +104,11 @@
 </main>
 
 <footer class="bg-light p-4 mt-5">
+
     <div class="container">
         <p>© 2026 Simple Web App</p>
     </div>
+
 </footer>
 
 </body>

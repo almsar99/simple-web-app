@@ -1,35 +1,93 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import parse_qs
+from datetime import datetime
 
 
 class MyHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
 
-        self.send_response(200)
-        self.send_header("Content-type", "text/html")
-        self.end_headers()
+        try:
 
-        with open("templates/contacts.html", "rb") as file:
-            self.wfile.write(file.read())
+            if self.path == "/":
+
+                self.send_response(200)
+                self.send_header("Content-type", "text/html")
+                self.end_headers()
+
+                with open("templates/contacts.html", "rb") as file:
+                    self.wfile.write(file.read())
+
+            elif self.path == "/about":
+
+                self.send_response(200)
+                self.send_header("Content-type", "text/html")
+                self.end_headers()
+
+                with open("templates/about.html", "rb") as file:
+                    self.wfile.write(file.read())
+
+            else:
+
+                self.send_response(404)
+                self.send_header("Content-type", "text/html")
+                self.end_headers()
+
+                with open("templates/404.html", "rb") as file:
+                    self.wfile.write(file.read())
+
+        except Exception:
+
+            self.send_response(500)
+            self.send_header("Content-type", "text/html")
+            self.end_headers()
+
+            with open("templates/500.html", "rb") as file:
+                self.wfile.write(file.read())
 
     def do_POST(self):
 
-        content_length = int(self.headers["Content-Length"])
+        try:
 
-        post_data = self.rfile.read(content_length)
+            content_length = int(self.headers["Content-Length"])
 
-        data = parse_qs(post_data.decode())
+            post_data = self.rfile.read(content_length)
 
-        print("Получены данные:")
-        print(data)
+            data = parse_qs(post_data.decode())
 
-        self.send_response(200)
-        self.send_header("Content-type", "text/html")
-        self.end_headers()
+            print("Получены данные:")
+            print(datetime.now())
+            print(data)
 
-        with open("templates/contacts.html", "rb") as file:
-            self.wfile.write(file.read())
+            self.send_response(200)
+            self.send_header("Content-type", "text/html")
+            self.end_headers()
+
+            with open("templates/contacts.html", "r", encoding="utf-8") as file:
+
+                html = file.read()
+
+                alert = """
+                <div class="alert alert-success" role="alert">
+                    Сообщение успешно отправлено!
+                </div>
+                """
+
+                html = html.replace(
+                    '<h2 class="mb-4">Контакты</h2>',
+                    alert + '<h2 class="mb-4">Контакты</h2>'
+                )
+
+                self.wfile.write(html.encode("utf-8"))
+
+        except Exception:
+
+            self.send_response(500)
+            self.send_header("Content-type", "text/html")
+            self.end_headers()
+
+            with open("templates/500.html", "rb") as file:
+                self.wfile.write(file.read())
 
 
 server = HTTPServer(("localhost", 8000), MyHandler)
